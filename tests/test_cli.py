@@ -7,6 +7,7 @@ from unittest.mock import MagicMock, patch
 
 import lib_log_rich.runtime
 import pytest
+import rich_click as click
 
 from finanzonline_databox.cli import (
     _get_databox_error_info,  # pyright: ignore[reportPrivateUsage]
@@ -19,6 +20,7 @@ from finanzonline_databox.cli import (
     restore_traceback_state,
     snapshot_traceback_state,
 )
+from finanzonline_databox.cli.typed_click import option
 from finanzonline_databox.domain.errors import (
     AuthenticationError,
     ConfigurationError,
@@ -29,6 +31,7 @@ from finanzonline_databox.domain.return_codes import CliExitCode
 from finanzonline_databox.mail import EmailConfig
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Iterator
     from pathlib import Path
 
     from click.testing import CliRunner
@@ -223,6 +226,73 @@ class TestCliRootCommand:
         result = cli_runner.invoke(cli, ["--version"])
         assert result.exit_code == 0
         assert "version" in result.output.lower()
+
+
+_VALUE_COMMAND = "fail-with-label"
+
+
+@pytest.fixture
+def value_option_command() -> Iterator[str]:
+    """Register a test-only command that takes a value option and always fails, then remove it."""
+
+    @click.command(_VALUE_COMMAND)
+    @option("--label", default="")
+    def fail_with_label(label: str) -> None:
+        raise RuntimeError(f"failed for label {label!r}")
+
+    cli.add_command(fail_with_label)
+    try:
+        yield _VALUE_COMMAND
+    finally:
+        cli.commands.pop(_VALUE_COMMAND, None)
+
+
+class TestTracebackFlag:
+    """Tests for how main() reads --traceback/--no-traceback."""
+
+    @pytest.mark.parametrize("flag", ["--traceback", "--no-traceback"])
+    def test_only_a_traceback_flag_prints_help(self, flag: str, capsys: pytest.CaptureFixture[str]) -> None:
+        """A traceback flag without a subcommand prints the help, like a bare call."""
+        exit_code = main([flag])
+
+        assert exit_code == 0
+        assert "Usage:" in capsys.readouterr().out
+
+    @pytest.mark.parametrize(
+        ("flags", "shows_traceback"),
+        [(("--no-traceback", "--traceback"), True), (("--traceback", "--no-traceback"), False)],
+    )
+    def test_the_last_traceback_flag_decides_as_click_parses_it(
+        self,
+        *,
+        flags: tuple[str, ...],
+        shows_traceback: bool,
+        capsys: pytest.CaptureFixture[str],
+        strip_ansi: Callable[[str], str],
+    ) -> None:
+        """Click's last flag wins, so the traceback follows the last one given."""
+        exit_code = main([*flags, "fail"])
+
+        plain_err = strip_ansi(capsys.readouterr().err)
+
+        assert exit_code != 0
+        assert "RuntimeError: I should fail" in plain_err
+        assert ("Traceback (most recent call last)" in plain_err) is shows_traceback
+
+    def test_a_no_traceback_token_taken_as_an_option_value_leaves_the_traceback_on(
+        self,
+        value_option_command: str,
+        capsys: pytest.CaptureFixture[str],
+        strip_ansi: Callable[[str], str],
+    ) -> None:
+        """A "--no-traceback" that click reads as an option value is not a flag."""
+        exit_code = main(["--traceback", value_option_command, "--label", "--no-traceback"])
+
+        plain_err = strip_ansi(capsys.readouterr().err)
+
+        assert exit_code != 0
+        assert "failed for label '--no-traceback'" in plain_err
+        assert "Traceback (most recent call last)" in plain_err
 
 
 class TestHelloCommand:

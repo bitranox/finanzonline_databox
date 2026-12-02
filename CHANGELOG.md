@@ -7,6 +7,13 @@ the [Keep a Changelog](https://keepachangelog.com/) format.
 
 ## [Unreleased]
 
+### Fixed
+
+- `finanzonline-databox --traceback` and `finanzonline-databox --no-traceback` without a
+  subcommand print the help and exit `0`, like a bare `finanzonline-databox`. They used to run an
+  empty placeholder that printed nothing. The `cli_main` and `behaviors.noop_main` placeholders
+  are removed.
+
 ## [1.2.27] - 2026-11-18
 
 ### Changed

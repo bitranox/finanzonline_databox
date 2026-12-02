@@ -27,10 +27,9 @@ import lib_cli_exit_tools
 import lib_log_rich
 import lib_log_rich.runtime
 import rich_click as click
-from click.core import ParameterSource
 
 from .. import __init__conf__
-from ..behaviors import emit_greeting, noop_main, raise_intentional_failure
+from ..behaviors import emit_greeting, raise_intentional_failure
 from ..config import get_config, load_app_config
 from ..i18n import _, setup_locale
 from ..logging_setup import init_logging
@@ -200,6 +199,8 @@ def cli(ctx: click.Context, *, traceback: bool, profile: str | None) -> None:
     Loads configuration once with the profile and stores it in the Click context
     for all subcommands to access. Mirrors the traceback flag into
     ``lib_cli_exit_tools.config`` so downstream helpers observe the preference.
+    Without a subcommand it prints the help and exits 0, with or without
+    ``--traceback``/``--no-traceback``.
 
     Example:
         >>> from click.testing import CliRunner
@@ -218,17 +219,7 @@ def cli(ctx: click.Context, *, traceback: bool, profile: str | None) -> None:
     apply_traceback_preferences(enabled=traceback)
 
     if ctx.invoked_subcommand is None:
-        # No subcommand: show help unless --traceback was explicitly passed
-        source = ctx.get_parameter_source("traceback")
-        if source not in (ParameterSource.DEFAULT, None):
-            cli_main()
-        else:
-            click.echo(ctx.get_help())
-
-
-def cli_main() -> None:
-    """Run the placeholder domain entry when callers opt into execution."""
-    noop_main()
+        click.echo(ctx.get_help())
 
 
 @cli.command("info", context_settings=CLICK_CONTEXT_SETTINGS)

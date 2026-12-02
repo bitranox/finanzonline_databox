@@ -88,13 +88,6 @@ stand-in domain.
 * **Output:** Raises ``RuntimeError('I should fail')``.
 * **Location:** src/finanzonline_databox/behaviors.py
 
-### behaviors.noop_main
-
-* **Purpose:** Placeholder entry for transports expecting a ``main`` callable.
-* **Input:** None.
-* **Output:** Returns ``None``.
-* **Location:** src/finanzonline_databox/behaviors.py
-
 ### cli (package layout)
 
 * **Purpose:** ``cli/__init__.py`` re-exports the public surface
@@ -138,14 +131,14 @@ stand-in domain.
   afterwards.
 * **Location:** src/finanzonline_databox/cli/_app.py
 
-### cli.cli (root group) / cli._run_cli / cli.cli_main
+### cli.cli (root group) / cli._run_cli
 
 * **Purpose:** The root group stores the global ``--traceback`` and
   ``--profile`` options in a ``CliContext``, loads configuration, initialises
   locale and logging, and mirrors the traceback flag into
-  ``lib_cli_exit_tools.config``. A bare invocation prints the command help;
-  passing ``--traceback`` explicitly without a subcommand runs ``cli_main``
-  (the ``noop_main`` placeholder). ``_run_cli`` delegates execution to
+  ``lib_cli_exit_tools.config``. Without a subcommand it prints the command
+  help, with or without ``--traceback``/``--no-traceback`` (the last of the two
+  wins, as click parses them). ``_run_cli`` delegates execution to
   ``lib_cli_exit_tools.run_cli`` and renders any escaping exception with the
   summary or verbose traceback limit.
 * **Input:** Click context and global options, respectively optional argv.
@@ -259,8 +252,8 @@ stand-in domain.
 
 **Edge Cases:**
 
-* Running without subcommand prints the help; with an explicit ``--traceback``
-  it delegates to ``noop_main`` (no output).
+* Running without a subcommand prints the help, also with only
+  ``--traceback`` or ``--no-traceback``.
 * Repeated invocations respect previous traceback preference thanks to
   restoration helpers.
 
