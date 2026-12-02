@@ -7,6 +7,8 @@ the [Keep a Changelog](https://keepachangelog.com/) format.
 
 ## [Unreleased]
 
+## [1.2.28] - 2026-12-02
+
 ### Fixed
 
 - `finanzonline-databox --traceback` and `finanzonline-databox --no-traceback` without a
