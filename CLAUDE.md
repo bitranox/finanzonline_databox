@@ -86,7 +86,6 @@ use skill `bitranox:coding-python-clean-architecture` when designing and impleme
 - `filelock` - File locking for rate limit files
 - `btx_lib_mail` - SMTP delivery for notification emails; its `Transport` port is the
   seam the mail tests inject a double into, so they never patch `smtplib`
-- `orjson` - Fast JSON serialization
 
 ## Domain Models
 
