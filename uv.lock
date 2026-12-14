@@ -816,7 +816,7 @@ requires-dist = [
     { name = "hatchling", marker = "extra == 'dev'", specifier = ">=1.33.0" },
     { name = "import-linter", marker = "extra == 'dev'", specifier = ">=2.15" },
     { name = "lib-cli-exit-tools", specifier = ">=2.5.0" },
-    { name = "lib-layered-config", specifier = ">=9.1.0" },
+    { name = "lib-layered-config", specifier = ">=9.2.0" },
     { name = "lib-log-rich", specifier = ">=8.3.1" },
     { name = "pip-audit", marker = "extra == 'dev'", specifier = ">=2.10.1" },
     { name = "pydantic", specifier = ">=2.14.4" },
@@ -1312,7 +1312,7 @@ wheels = [
 
 [[package]]
 name = "lib-layered-config"
-version = "9.1.0"
+version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "lib-cli-exit-tools" },
@@ -1322,9 +1322,9 @@ dependencies = [
     { name = "rtoml", marker = "python_full_version < '3.14'" },
     { name = "tomli", marker = "python_full_version == '3.14.*'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8a/cb/4c11916f826af255629532f57b1a85f8b105a53633ba63a160e4db576e54/lib_layered_config-9.1.0.tar.gz", hash = "sha256:2ac14f2defd226d6c9e9d8becce0f8503ff42d1faf81873739e908efba883e6a", size = 580704, upload-time = "2026-12-12T23:06:18.577Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4d/5b/c17d3887ec580f9791d46d08e05e81612f2e4d7a5fb03af974f74b382842/lib_layered_config-9.2.0.tar.gz", hash = "sha256:fb18c5f3aa35719104803759ab6871177eae2a111e793fd9b7a79da712c6fdfa", size = 588028, upload-time = "2026-12-14T19:54:01.405Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d6/bd/8597c6fa5b2da7e6576c99c4804659c91251e347da2bb535caa46ee724db/lib_layered_config-9.1.0-py3-none-any.whl", hash = "sha256:37e109d67b5e4f76b61c1882603815b2a7df1ebe88ca91842c29f297b5f33a43", size = 231848, upload-time = "2026-12-12T23:06:17.144Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/38/6b18cc361ff5a44ca3d8907c1d916a22b46107a9b575a7109052e8df45d7/lib_layered_config-9.2.0-py3-none-any.whl", hash = "sha256:729817e62846d0d89c44fa1aa014429ee46fbab6bad731029a2fb337665235b2", size = 234528, upload-time = "2026-12-14T19:53:59.845Z" },
 ]
 
 [[package]]
